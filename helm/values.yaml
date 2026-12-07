@@ -1,0 +1,77 @@
+replicaCount: 1
+
+image:
+  repository: cerit.io/commonprovenanceframework/org-sim-service
+  tag: latest
+  digest: ""
+  pullPolicy: Always
+
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext: {}
+securityContext: {}
+
+service:
+  type: ClusterIP
+  port: 8090
+  targetPort: 8090
+  annotations: {}
+
+resources: {}
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+springProfilesActive: ""
+
+config:
+  ORGSIM_PORT: "8090"
+  ORGSIM_GENERATOR_TIMEOUT: "150"
+  ORGSIM_WORK_DIR: /work
+  ORGSIM_ISSUER_CERT: /pki/int2.pem
+  ORGSIM_ISSUER_KEY: /pki/int2.key
+  ORGSIM_ISSUER_CHAIN_CERT: /pki/int1.pem
+
+extraEnv: []
+
+# The issuer the simulator signs issued organization certificates with: its certificate, its key and
+# the chain above it. Mounted as files from an existing Secret (the key is sensitive). The Secret
+# keys should match the file names referenced by ORGSIM_ISSUER_* above (e.g. int2.pem, int2.key,
+# int1.pem). Leave name empty to use the demo issuer baked into the image from the repository's pki/.
+pki:
+  existingSecret:
+    name: org-pki
+    mountPath: /pki
+
+# Writable scratch directory for generated org keys/certs and exported bundles.
+workDir:
+  mountPath: /work
+
+# Health probes backed by Spring Boot Actuator
+livenessProbe:
+  httpGet:
+    path: /actuator/health/liveness
+    port: http
+  initialDelaySeconds: 30
+  periodSeconds: 10
+  failureThreshold: 6
+readinessProbe:
+  httpGet:
+    path: /actuator/health/readiness
+    port: http
+  initialDelaySeconds: 15
+  periodSeconds: 10
+  failureThreshold: 6
+startupProbe: {}

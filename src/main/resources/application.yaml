@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: org-sim-service
+  web:
+    error:
+      include-message: always
+  cloud:
+    openfeign:
+      client:
+        config:
+          store:
+            connect-timeout: 10000
+            read-timeout: 120000
+
+server:
+  port: ${ORGSIM_PORT:8090}
+
+orgsim:
+  generator:
+    timeout-seconds: ${ORGSIM_GENERATOR_TIMEOUT:150}
+  # The intermediate authority that signs the client certificate the simulator issues to every organization registered
+  # without a supplied one. The chain holds the certificates above the issuer, up to a root the trusted party trusts.
+  # The defaults are the demo issuer.
+  issuer:
+    certificate: ${ORGSIM_ISSUER_CERT:./pki/int2.pem}
+    key: ${ORGSIM_ISSUER_KEY:./pki/int2.key}
+    chain:
+      - ${ORGSIM_ISSUER_CHAIN_CERT:./pki/int1.pem}
+  work-dir: ${ORGSIM_WORK_DIR:./work}
+  proxy:
+    base-url: http://localhost:${server.port}
+
+logging:
+  level:
+    org.commonprovenanceframework.orgsim: INFO
+    org.commonprovenanceframework.componentsgenerator: INFO

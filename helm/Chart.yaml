@@ -1,0 +1,15 @@
+apiVersion: v2
+name: org-sim-service
+description: Helm chart for the Organization Simulation Service of the Common Provenance Framework.
+type: application
+version: 0.1.0
+appVersion: "0.0.1"
+keywords:
+  - cpf
+  - provenance
+  - org-sim
+home: https://github.com/Common-Provenance-Framework/org-sim-service
+sources:
+  - https://github.com/Common-Provenance-Framework/org-sim-service
+maintainers:
+  - name: Common Provenance Framework
